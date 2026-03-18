@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+  <head><link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1407482814802296892/1483868313523327026/a3a706c6-7978-4358-b883-527c5ccfc23c-fullsize.png?ex=69bc278e&is=69bad60e&hm=49e748c146ee1c5901cf9ee4fd0fd0061f1b8123d36bc81a7bdc8f12f687b917&=&format=webp&quality=lossless">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAYKO | Website</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: 'Tajawal', sans-serif; }
+    .orbitron { font-family: 'Orbitron', sans-serif; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes glowPulse { 0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3), 0 0 60px rgba(34, 197, 94, 0.1); } 50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.5), 0 0 80px rgba(34, 197, 94, 0.2); } }
+    @keyframes borderGlow { 0%, 100% { border-color: rgba(34, 197, 94, 0.3); } 50% { border-color: rgba(34, 197, 94, 0.7); } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .anim-fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; }
+    .anim-fade-in { animation: fadeIn 1s ease-out forwards; opacity: 0; }
+    .anim-slide-down { animation: slideDown 0.6s ease-out forwards; opacity: 0; }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+    .anim-slide-right { animation: slideInRight 0.8s ease-out forwards; opacity: 0; }
+    .anim-bounce { animation: bounce 2s ease-in-out infinite; }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1s; }
+
+    .glow-border { animation: borderGlow 2s ease-in-out infinite; border: 2px solid rgba(100, 116, 139, 0.3); }
+    .avatar-glow { animation: glowPulse 3s ease-in-out infinite; }
+
+    .military-badge {
+      background: linear-gradient(135deg, #1a2410, #0d1a06);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #22c55e;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #22c55e; }
+    .nav-link.active { color: #22c55e; }
+    .nav-link.active::after { width: 100%; }
+
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(100, 116, 139, 0.15); }
+
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-glow:hover::before { left: 100%; }
+    .btn-glow:hover { box-shadow: 0 0 25px rgba(34, 197, 94, 0.4); }
+
+    .stat-card {
+      background: linear-gradient(145deg, #1a2a1a, #141c14);
+      border: 1px solid rgba(100, 116, 139, 0.2);
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #22c55e33; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #22c55e55; }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .page { display: none; min-height: 100%; overflow-y: auto; }
+    .page.active { display: block; }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .social-card {
+      background: linear-gradient(135deg, #1a2410, #0d1a06);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 30px 20px;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .social-card:hover {
+      border-color: rgba(34, 197, 94, 0.7);
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.2);
+      transform: translateY(-8px);
+    }
+
+    .social-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      background: rgba(34, 197, 94, 0.1);
+      transition: all 0.3s ease;
+    }
+    .social-card:hover .social-icon {
+      background: rgba(34, 197, 94, 0.2);
+      transform: scale(1.1);
+    }
+
+    .character-card {
+      background: linear-gradient(135deg, #1a2410, #0d1a06);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .character-card:hover {
+      border-color: rgba(34, 197, 94, 0.7);
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.25);
+      transform: translateY(-8px);
+    }
+
+    .character-image {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .character-info {
+      padding: 24px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fef2f2;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background: #0a0a0a; color: #e2e8f0;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto grid-bg" style="background: #0a0a0a;">
+   <!-- Navbar -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 anim-slide-down" style="background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(34, 197, 94, 0.15);">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+     <a href="#" onclick="showPage('home'); return false;" class="flex items-center gap-3 orbitron font-bold text-xl" style="color: #22c55e; cursor: pointer;"><img src="https://i.postimg.cc/Qx2Scpq9/a3a706c6-7978-4358-b883-527c5ccfc23c-fullsize.png" alt="SAYKO" loading="lazy" class="rounded-full" style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #22c55e;" onerror="console.error('Image failed to load:', this.src); this.style.background='#22c55e'; this.alt='الشعار';"> <span>SAYKO</span></a>
+     <div class="hidden md:flex items-center gap-8">
+      <a href="#" onclick="showPage('home'); return false;" class="nav-link text-sm font-medium active" data-page="home" style="color: #94a3b8;">الرئيسية</a> <a href="#" onclick="showPage('characters'); return false;" class="nav-link text-sm font-medium" data-page="characters" style="color: #94a3b8;">الشخصيات</a> <a href="#" onclick="showPage('contact'); return false;" class="nav-link text-sm font-medium" data-page="contact" style="color: #94a3b8;">تواصل</a>
+     </div><button id="mobile-toggle" class="md:hidden p-2" style="color: #22c55e;" aria-label="فتح القائمة"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+   </nav><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 z-40 w-64 h-full p-6 md:hidden" style="background: rgba(10, 10, 10, 0.98); border-left: 1px solid rgba(34, 197, 94, 0.2);">
+    <button id="mobile-close" class="absolute top-4 left-4 p-2" style="color: #22c55e;" aria-label="إغلاق القائمة"> <i data-lucide="x" style="width:24px;height:24px;"></i> </button>
+    <div class="flex flex-col gap-6 mt-16">
+     <a href="#" onclick="showPage('home'); document.getElementById('mobile-menu').classList.remove('open'); return false;" class="mobile-link text-lg font-medium" style="color: #94a3b8;">الرئيسية</a> <a href="#" onclick="showPage('characters'); document.getElementById('mobile-menu').classList.remove('open'); return false;" class="mobile-link text-lg font-medium" style="color: #94a3b8;">الشخصيات</a> <a href="#" onclick="showPage('contact'); document.getElementById('mobile-menu').classList.remove('open'); return false;" class="mobile-link text-lg font-medium" style="color: #94a3b8;">تواصل</a>
+    </div>
+   </div><!-- PAGE 1: HOME -->
+   <div id="home" class="page active">
+    <!-- Hero Section -->
+    <section class="relative flex flex-col items-center justify-center min-h-full py-20" style="padding-top: 100px; background: linear-gradient(135deg, #0a0a0a 0%, #1a2410 100%);">
+     <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(34, 197, 94, 0.05) 0%, transparent 70%);"></div>
+     <div class="absolute top-0 left-0 right-0" style="height: 200px; background: linear-gradient(to bottom, rgba(34, 197, 94, 0.03), transparent);"></div>
+     <div class="relative z-10 text-center px-4 max-w-4xl">
+      <!-- Avatar -->
+      <div class="anim-fade-up mb-8 flex justify-center">
+       <div class="avatar-glow rounded-full p-1" style="background: linear-gradient(135deg, #22c55e, #15803d);">
+        <img src="https://i.postimg.cc/Qx2Scpq9/a3a706c6-7978-4358-b883-527c5ccfc23c-fullsize.png" alt="صورة قناة Sayko" loading="lazy" class="rounded-full" style="width: 160px; height: 160px; object-fit: cover; border: 4px solid #0a0a0a;" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #22c55e, #15803d)'; this.alt='صورة غير متاحة';">
+       </div>
+      </div><!-- Military Tag -->
+      <div class="anim-fade-up delay-1 mb-4 inline-block">
+       <span class="military-badge px-4 py-1.5 rounded-full text-xs font-bold tracking-wider orbitron" style="color: #22c55e;"> ⭐ MILITARY OFFICER — RESPECT SERVER </span>
+      </div><!-- Name -->
+      <h1 id="hero-title" class="anim-fade-up delay-2 orbitron font-black mb-4" style="font-size: clamp(2.5rem, 6vw, 5rem); color: #22c55e; text-shadow: 0 0 60px rgba(34, 197, 94, 0.25);">SAYKO</h1><!-- Subtitle -->
+      <p id="hero-subtitle" class="anim-fade-up delay-3 text-lg md:text-xl max-w-xl mx-auto mb-12" style="color: #9ca3af;">يوتيوبر | استريمر على كيك | عسكري في سيرفر رسبكت — GTA V</p><!-- Developer Message -->
+      <div class="anim-fade-up delay-4 mb-8 p-8 rounded-lg max-w-2xl mx-auto" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05)); border: 1px solid rgba(34, 197, 94, 0.3);">
+       <div class="flex items-start gap-4 relative z-10">
+        <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style="background: rgba(34, 197, 94, 0.15);"><i data-lucide="code-2" style="width: 24px; height: 24px; color: #22c55e;"></i>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-center gap-2 mb-2">
+          <h3 class="orbitron font-bold text-lg" style="color: #ffffff;">رسالة من المطور</h3><span class="text-xs px-2 py-0.5 rounded-full font-medium orbitron" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">DEV</span>
+         </div>
+         <p id="dev-message" class="text-sm sm:text-base leading-relaxed mb-3" style="color: #cbd5e1;">مرحباً! أنا <span style="color: #22c55e; font-weight: bold;">وديع</span> مطور هذا الموقع. تم إنشاء الموقع في ساعتين فقط! شكراً لدعمك المستمر! 💚</p>
+         <div class="flex items-center gap-2 text-xs" style="color: #64748b;"><i data-lucide="terminal" style="width: 12px; height: 12px;"></i> <span class="orbitron">SAYKO.dev</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Live Streaming Box -->
+      <div class="anim-fade-up delay-5 mb-12 max-w-2xl mx-auto">
+       <div class="p-6 rounded-lg" style="background: linear-gradient(135deg, #1a2410, #0d1a06); border: 2px solid #22c55e;">
+        <div class="flex items-center justify-center gap-3 mb-4">
+        </div>
+        <div style="background: #000; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9;">
+         <iframe src="https://player.kick.com/sayko_911" style="width: 100%; height: 100%; border: none;" allow="autoplay" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="mt-4 flex items-center justify-center">
+         <a href="https://kick.com/sayko_911" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-medium orbitron" style="color: #22c55e; text-decoration: none;"> <i data-lucide="external-link" style="width:16px;height:16px;"></i> شاهد البث الكامل على Kick </a>
+        </div>
+       </div>
+      </div><!-- CTA Buttons -->
+      <div class="anim-fade-up delay-5 flex flex-wrap gap-4 justify-center">
+       <a href="#" onclick="showPage('characters'); return false;" class="btn-glow inline-flex items-center gap-2 px-8 py-3 rounded-lg font-bold text-sm orbitron" style="background: linear-gradient(135deg, #374151, #1f2937); color: #f1f5f9; text-decoration: none;"> <i data-lucide="users" style="width:18px;height:18px;"></i> الشخصيات </a> <a href="#" onclick="showPage('contact'); return false;" class="btn-glow inline-flex items-center gap-2 px-8 py-3 rounded-lg font-bold text-sm orbitron" style="background: linear-gradient(135deg, #22c55e, #15803d); color: #0a0a0a; text-decoration: none;"> <i data-lucide="message-circle" style="width:18px;height:18px;"></i> تواصل </a>
+      </div><!-- Scroll indicator -->
+      <div class="anim-fade-in delay-5 mt-16 anim-float">
+       <i data-lucide="chevrons-down" style="width:28px;height:28px;color:#22c55e44;"></i>
+      </div>
+     </div>
+    </section>
+    <div class="section-divider max-w-4xl mx-auto"></div>
+    <footer class="py-8 px-4 text-center" style="border-top: 1px solid rgba(34, 197, 94, 0.1);">
+     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p id="footer-text" class="text-sm font-medium orbitron" style="color: #22c55e;">SAYKO © 2025</p>
+      <div class="flex items-center gap-2 text-xs orbitron" style="color: #64748b;"><span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span> <span>LIVE ON KICK.COM/SAYKO_911</span>
+      </div>
+     </div>
+    </footer>
+   </div><!-- PAGE 2: CHARACTERS -->
+   <div id="characters" class="page">
+    <section class="min-h-full flex items-center justify-center py-20 px-4" style="padding-top: 120px;">
+     <div class="max-w-6xl mx-auto w-full">
+      <h1 class="orbitron font-bold text-4xl md:text-5xl text-center mb-4" style="color: #22c55e;">الشخصيات</h1>
+      <div class="w-16 h-1 mx-auto rounded-full mb-12" style="background: linear-gradient(90deg, #22c55e, transparent);"></div>
+      <div class="max-w-sm mx-auto">
+       <div class="character-card anim-fade-up delay-1">
+        <img src="https://i.postimg.cc/Qx2Scpq9/a3a706c6-7978-4358-b883-527c5ccfc23c-fullsize.png" alt="صورة الشخصية" loading="lazy" class="character-image" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #1e293b, #0f172a)'; this.alt='صورة غير متاحة';">
+        <div class="character-info">
+         <h3 id="character1-name" class="orbitron font-bold text-lg text-center" style="color: #22c55e;">حربي الزير</h3>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <footer class="py-8 px-4 text-center" style="border-top: 1px solid rgba(34, 197, 94, 0.1);">
+     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p id="footer-text" class="text-sm font-medium orbitron" style="color: #22c55e;">SAYKO © 2025</p>
+      <div class="flex items-center gap-2 text-xs orbitron" style="color: #64748b;"><span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span> <span>LIVE ON KICK.COM/SAYKO_911</span>
+      </div>
+     </div>
+    </footer>
+   </div><!-- PAGE 3: CONTACT -->
+   <div id="contact" class="page">
+    <section class="min-h-full py-20 px-4" style="padding-top: 120px;">
+     <div class="max-w-6xl mx-auto">
+      <h1 class="orbitron font-bold text-4xl md:text-5xl text-center mb-4" style="color: #22c55e;">تواصل معي</h1>
+      <div class="w-16 h-1 mx-auto rounded-full mb-12" style="background: linear-gradient(90deg, #22c55e, transparent);"></div>
+      <div class="social-grid max-w-2xl mx-auto">
+       <!-- Instagram --> <a href="https://www.instagram.com/sayko_911" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-1">
+        <div class="social-icon" style="background: rgba(217, 48, 145, 0.15);">
+         <i data-lucide="instagram" style="width:32px;height:32px;color:#d930a1;"></i>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #d930a1;">Instagram</h3><p class="text-xs" style="color: #9ca3af;">تابع اللحظات اليومية</p></a> <!-- Facebook --> <a href="https://www.facebook.com/saykogaming1995/?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-2">
+        <div class="social-icon" style="background: rgba(59, 89, 152, 0.15);">
+         <i data-lucide="facebook" style="width:32px;height:32px;color:#3b5998;"></i>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #3b5998;">Facebook</h3><p class="text-xs" style="color: #9ca3af;">تحديثات الصفحة الرسمية</p></a> <!-- Kick --> <a href="https://kick.com/sayko_911" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-3">
+        <div class="social-icon" style="background: rgba(34, 197, 94, 0.15);">
+         <span class="orbitron font-bold text-2xl" style="color: #22c55e;">K</span>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #22c55e;">Kick</h3><p class="text-xs" style="color: #9ca3af;">البثوث المباشرة</p></a> <!-- YouTube --> <a href="https://www.youtube.com/@sk.sayko_911" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-4">
+        <div class="social-icon" style="background: rgba(239, 68, 68, 0.15);">
+         <i data-lucide="youtube" style="width:32px;height:32px;color:#ef4444;"></i>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #ef4444;">YouTube</h3><p class="text-xs" style="color: #9ca3af;">محتوى الفيديوهات</p></a> <!-- X (Twitter) --> <a href="https://x.com/7arbi_Alzeer" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-4">
+        <div class="social-icon" style="background: rgba(255, 255, 255, 0.15);">
+         <i data-lucide="twitter" style="width:32px;height:32px;color:#ffffff;"></i>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #ffffff;">X</h3><p class="text-xs" style="color: #9ca3af;">آخر التحديثات</p></a> <!-- Discord --> <a href="https://discord.com/invite/PfYtrpgxfk" target="_blank" rel="noopener noreferrer" class="social-card anim-fade-up delay-5">
+        <div class="social-icon" style="background: rgba(88, 101, 242, 0.15);">
+         <i data-lucide="disc-3" style="width:32px;height:32px;color:#5865f2;"></i>
+        </div><h3 class="orbitron font-bold text-lg mb-2" style="color: #5865f2;">Discord</h3><p class="text-xs" style="color: #9ca3af;">خادم المجتمع</p></a>
+      </div>
+     </div>
+    </section>
+    <footer class="py-8 px-4 text-center" style="border-top: 1px solid rgba(34, 197, 94, 0.1);">
+     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p id="footer-text" class="text-sm font-medium orbitron" style="color: #22c55e;">SAYKO © 2025</p>
+      <div class="flex items-center gap-2 text-xs orbitron" style="color: #64748b;"><span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span> <span>LIVE ON KICK.COM/SAYKO_911</span>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Page Navigation
+    function showPage(pageName) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // Show selected page
+      document.getElementById(pageName).classList.add('active');
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelector(`[data-page="${pageName}"]`)?.classList.add('active');
+
+      // Scroll to top
+      document.getElementById('app-wrapper').scrollTop = 0;
+    }
+
+    // Mobile Menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-close');
+
+    mobileToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    // Element SDK Setup
+    const defaultConfig = {
+      background_color: '#0d1210',
+      surface_color: '#1a2e1a',
+      text_color: '#94a3b8',
+      primary_action_color: '#64748b',
+      secondary_action_color: '#22c55e',
+      font_family: 'Tajawal',
+      font_size: 16,
+      hero_title: 'SAYKO',
+      hero_subtitle: 'يوتيوبر | استريمر | عسكري في سيرفر رسبكت',
+      character1_name: 'حربي الزير',
+      footer_text: 'SAYKO © 2025'
+    };
+
+    function applyConfig(config) {
+      const c = key => config[key] || defaultConfig[key];
+
+      // Hero
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.textContent = c('hero_title');
+        heroTitle.style.color = c('primary_action_color');
+      }
+
+      const heroSub = document.getElementById('hero-subtitle');
+      if (heroSub) {
+        heroSub.textContent = c('hero_subtitle');
+      }
+
+      // Characters
+      document.getElementById('character1-name').textContent = c('character1_name');
+
+      // Footer
+      document.querySelectorAll('#footer-text').forEach(el => {
+        el.textContent = c('footer_text');
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => {
+          const c = key => config[key] || defaultConfig[key];
+          return {
+            recolorables: [
+              { get: () => c('background_color'), set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+              { get: () => c('surface_color'), set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+              { get: () => c('text_color'), set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+              { get: () => c('primary_action_color'), set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+              { get: () => c('secondary_action_color'), set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => c('font_family'),
+              set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+              get: () => c('font_size'),
+              set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const c = key => config[key] || defaultConfig[key];
+          return new Map([
+            ['hero_title', c('hero_title')],
+            ['hero_subtitle', c('hero_subtitle')],
+            ['character1_name', c('character1_name')],
+            ['footer_text', c('footer_text')]
+          ]);
+        }
+      });
+    }
+
+    // Navbar scroll effect
+    const wrapper = document.getElementById('app-wrapper');
+    const navbar = document.getElementById('navbar');
+    wrapper.addEventListener('scroll', () => {
+      if (wrapper.scrollTop > 50) {
+        navbar.style.background = 'rgba(13, 18, 16, 0.95)';
+      } else {
+        navbar.style.background = 'rgba(13, 18, 16, 0.9)';
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de5ff2933405daa',t:'MTc3Mzg1NTM1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
